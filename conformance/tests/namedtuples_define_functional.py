@@ -59,11 +59,39 @@ NT5(abc="", _1="")  # OK
 NT6 = namedtuple("NT6", ["abc", "_d"], rename=True)  # OK
 NT6(abc="", _1="")  # OK
 
+NT7 = namedtuple("NT7", ["match"])  # OK
+NT8 = NamedTuple("NT8", [("match", int)])  # OK
+nt7 = NT7(match=1)  # OK
+nt8 = NT8(match=1)  # OK
+nt7.match  # OK
+nt8.match  # OK
+
+NT9 = namedtuple("NT9", ["case"])  # OK
+NT10 = NamedTuple("NT10", [("case", int)])  # OK
+nt9 = NT9(case=1)  # OK
+nt10 = NT10(case=1)  # OK
+nt9.case  # OK
+nt10.case  # OK
+
+NT11 = namedtuple("NT11", ["type"])  # OK
+NT12 = NamedTuple("NT12", [("type", int)])  # OK
+nt11 = NT11(type=1)  # OK
+nt12 = NT12(type=1)  # OK
+nt11.type  # OK
+nt12.type  # OK
+
+NT13 = namedtuple("NT13", ["lazy"])  # OK
+NT14 = NamedTuple("NT14", [("lazy", int)])  # OK
+nt13 = NT13(lazy=1)  # OK
+nt14 = NT14(lazy=1)  # OK
+nt13.lazy  # OK
+nt14.lazy  # OK
+
 
 # > The ``namedtuple`` function also supports a ``defaults`` keyword argument that
 # > specifies default values for the fields. Type checkers may support this.
 
-NT7 = namedtuple("NT7", "a b c", defaults=(1, 2))
-NT7(1)  # OK
-NT7(1, 2, 3)  # OK
-NT7()  # E: too few arguments
+NT15 = namedtuple("NT15", "a b c", defaults=(1, 2))
+NT15(1)  # OK
+NT15(1, 2, 3)  # OK
+NT15()  # E: too few arguments

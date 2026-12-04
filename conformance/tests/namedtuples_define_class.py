@@ -146,3 +146,23 @@ Property[str]("", 3.1)  # E
 
 class Unit(NamedTuple, object):  # E
     name: str
+
+
+# > At runtime, the ``namedtuple`` function disallows field names that begin with
+# > an underscore or are illegal Python identifiers, and either raises an exception
+# > or replaces these fields with a parameter name of the form ``_N``. The behavior
+# > depends on the value of the ``rename`` argument. Type checkers may replicate
+# > this behavior statically.
+
+class SoftKeywords(NamedTuple):
+    match: int  # OK
+    case: int  # OK
+    type: int  # OK
+    lazy: int  # OK
+
+
+softkw = SoftKeywords(match=1, case=2, type=3, lazy=4)
+softkw.match  # OK
+softkw.case  # OK
+softkw.type  # OK
+softkw.lazy  # OK
